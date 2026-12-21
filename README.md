@@ -2,7 +2,7 @@
 
 # Ahmed Gaiter
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=1200&color=6366F1&center=true&vCenter=true&width=750&lines=AI+%26+Backend+Software+Engineer;Asynchronous+Python+(FastAPI+%26+AsyncIO);Stateful+Agentic+Workflows+(LangGraph);Distributed+Task+Queues+(Redis+%26+Celery);Production+RAG+%26+LLM+Resilience+Routing" alt="Typing Banner" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=1200&color=6366F1&center=true&vCenter=true&width=750&lines=AI+%26+Backend+Software+Engineer;Asynchronous+Python+(FastAPI+%26+AsyncIO);Stateful+Agentic+Workflows+(LangGraph);Distributed+Task+Queues+(Redis+%26+Celery);RAG+%26+LLM+Provider+Fallback" alt="Typing Banner" />
 
 <p align="center">
   <a href="https://www.ahmedgaiter.site/"><img src="https://img.shields.io/badge/Portfolio-ahmedgaiter.site-0f172a?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" /></a>
@@ -17,14 +17,14 @@
 
 ### Specialization & Engineering Principles
 
-While frontier Large Language Models are inherently probabilistic, production systems wrapping them must be deterministic, observable, and resilient. 
+While frontier Large Language Models are inherently probabilistic, the systems around them should be predictable, observable, and resilient. 
 
-I focus on the core backend engineering required to make AI reliable at scale:
+I focus on the backend engineering that makes AI features reliable:
 
-- **Asynchronous API Gateways:** Engineering non-blocking API gateways and full-duplex WebSockets using **Python (AsyncIO)** and **FastAPI** to maintain sub-second streaming latencies.
-- **Stateful Multi-Agent Workflows:** Developing state machines via **LangGraph**, enforcing strict tool-calling boundaries, state persistence, and dynamic evaluation rubrics.
-- **Concurrency & Background Processing:** Offloading compute-heavy inference, document parsing, and scoring jobs to **Celery workers** backed by **Redis** queues and **PostgreSQL**.
-- **Deterministic Validation & Safety:** Guaranteeing API payload integrity with **Pydantic v2** schemas, regex-compiled prompt injection filters, and multi-provider fallback routing (Groq ➔ Gemini ➔ OpenAI).
+- **Asynchronous API Gateways:** Building non-blocking APIs and full-duplex WebSockets using **Python (AsyncIO)** and **FastAPI**.
+- **Stateful Multi-Agent Workflows:** Developing state machines via **LangGraph**, with tools limited by user role and scoring rubrics for evaluation.
+- **Concurrency & Background Processing:** Moving slow scoring jobs to **Celery workers** backed by **Redis**, with **PostgreSQL** for storage.
+- **Validation & Safety:** Checking API payloads with **Pydantic v2** schemas, regex-compiled prompt injection filters, and multi-provider fallback routing (Groq ➔ Gemini ➔ OpenAI).
 
 ---
 
@@ -50,25 +50,23 @@ I focus on the core backend engineering required to make AI reliable at scale:
 
 ---
 
-### Core Production Architectural Patterns
-
-Instead of building brittle direct-API wrappers, my systems implement three proven production patterns:
+### Patterns I Use
 
 #### 1. Concurrency Decoupling Pattern
-> **Problem:** Running audio processing, LLM evaluation, and scoring inside an open WebSocket connection blocks the event loop and introduces 3–5 second candidate freezes.  
-> **Solution:** The WebSocket router handles only streaming communication; transcript scoring and multi-metric evaluations are dispatched asynchronously to Celery workers backed by Redis.
+> **Problem:** Running audio processing, LLM evaluation, and scoring inside an open WebSocket connection can block the conversation while the candidate waits.  
+> **Solution:** The WebSocket router handles only streaming communication; answers are scored by a Celery worker over Redis, with an in-process fallback.
 
-#### 2. Deterministic Agent Sandboxing
+#### 2. Tool Boundaries for Agents
 > **Problem:** Autonomous LLM agents are prone to hallucinations, unauthorized operations, and schema drift.  
-> **Solution:** Agents are modeled as LangGraph state machines restricted to verified, authenticated tool boundaries (`get_shipment_status`, `verify_customer`, `cancel_shipment`) with Pydantic output validation.
+> **Solution:** The agent is a LangGraph state machine with a fixed set of tools (`get_shipment_status`, `verify_and_get_shipment`, `cancel_shipment`). Identity checks run in Python inside the tools, not in the prompt.
 
 #### 3. Multi-Provider Fallback Routing
 > **Problem:** Upstream LLM providers encounter rate limits (429), regional outages, or latency spikes during peak load.  
-> **Solution:** Primary traffic routes to ultra-fast LPUs (Groq Llama/Qwen) with automated runtime fallback chains to Google Gemini Flash and OpenAI.
+> **Solution:** Requests go to Groq first and fall back to Google Gemini or OpenAI when a call fails.
 
 ---
 
-### Flagship Systems (Live & Open Source)
+### Projects (Open Source)
 
 <table>
   <thead>
@@ -87,10 +85,10 @@ Instead of building brittle direct-API wrappers, my systems implement three prov
       </td>
       <td>
         • Full-duplex WebSocket architecture in FastAPI for bi-directional streaming.<br/>
-        • Event-driven LangGraph state machine calibrating questions dynamically.<br/>
-        • Asynchronous transcript scoring via Celery workers backed by Redis.<br/>
-        • Automated provider fallback (Groq ➔ Gemini) for uninterrupted uptime.<br/>
-        • Full Pytest test suite covering WebSocket lifecycle and mock fixtures.
+        • LangGraph state machine that adapts the questions.<br/>
+        • Answer scoring on a Celery worker, with an in-process fallback.<br/>
+        • Provider fallback (Groq ➔ Gemini).<br/>
+        • Pytest suite covering the WebSocket lifecycle, with mocked models.
       </td>
       <td>
         <code>Python (AsyncIO)</code><br/>
@@ -109,14 +107,14 @@ Instead of building brittle direct-API wrappers, my systems implement three prov
         <em>Multimodal Document & Vocal Inspector</em>
       </td>
       <td>
-        • Vision-language pipeline auditing blueprints and invoices via Llama 3.2 Vision.<br/>
-        • Whisper voice integration with intelligent Voice Activity Detection (VAD).<br/>
-        • Strict Pydantic v2 schema validation preventing model hallucinations.<br/>
-        • Dockerized backend with full Pytest integration test suite.
+        • Audits blueprints and invoices with a Qwen vision model.<br/>
+        • Whisper transcription, with recording that stops on silence.<br/>
+        • Pydantic v2 schemas check the structure of model output.<br/>
+        • Dockerized backend with Pytest tests in CI.
       </td>
       <td>
         <code>Python</code> <code>FastAPI</code><br/>
-        <code>Llama 3.2 Vision</code><br/>
+        <code>Qwen Vision</code><br/>
         <code>Whisper</code> <code>Pydantic v2</code><br/>
         <code>React</code> <code>TypeScript</code>
       </td>
@@ -128,17 +126,17 @@ Instead of building brittle direct-API wrappers, my systems implement three prov
     <tr>
       <td>
         <strong>Shiphny</strong><br/>
-        <em>Multi-Agent Logistics Platform</em>
+        <em>AI Support Agent (demo company)</em>
       </td>
       <td>
-        • LangGraph cyclic state machine enforcing authenticated tool boundaries.<br/>
-        • Decoupled background workflows with Redis sessions and PostgreSQL ledgers.<br/>
-        • Automated multi-provider LLM fallback routing across Groq and Gemini.<br/>
-        • Automated CI/CD pipeline building Docker images to GHCR with Helm charts.
+        • LangGraph agent for a fictional shipping company.<br/>
+        • Identity checks in code before customer data is shown.<br/>
+        • Provider fallback across Groq, Gemini and OpenAI.<br/>
+        • CI builds Docker images to GHCR; Helm charts included.
       </td>
       <td>
         <code>FastAPI</code> <code>LangGraph</code><br/>
-        <code>PostgreSQL</code> <code>Redis</code><br/>
+        <code>PostgreSQL</code><br/>
         <code>Docker</code> <code>CI/CD</code><br/>
         <code>Terraform</code> <code>Helm</code>
       </td>
@@ -150,18 +148,16 @@ Instead of building brittle direct-API wrappers, my systems implement three prov
     <tr>
       <td>
         <strong>AI Guardrail API</strong><br/>
-        <em>High-Throughput Safety Middleware</em>
+        <em>Prompt Safety Middleware</em>
       </td>
       <td>
-        • Pre-flight prompt inspection catching injection and jailbreak patterns.<br/>
-        • Automated regex-compiled PII redaction (Emails, Phones, Cards, API Keys).<br/>
-        • Sub-5ms latency overhead engineered for enterprise API gateways.<br/>
-        • Full Pytest test suite covering clean queries, injection attacks, and PII.
+        • Rules that catch common English injection and jailbreak phrases.<br/>
+        • PII redaction (Emails, Phones, Cards, API Keys).<br/>
+        • Pytest tests covering clean queries, injection attacks, and PII.
       </td>
       <td>
         <code>Python</code> <code>FastAPI</code><br/>
         <code>Pydantic v2</code> <code>Docker</code><br/>
-        <code>Regex Automata</code><br/>
         <code>Pytest</code>
       </td>
       <td>
@@ -173,12 +169,12 @@ Instead of building brittle direct-API wrappers, my systems implement three prov
 
 ---
 
-### Professional Experience
+### Experience
 
-- **Software Engineer (AI & Backend) | Independent Contractor** *(Jan 2024 – Present)*
-  - Designed and deployed asynchronous RAG pipelines and multi-agent backend APIs using FastAPI and Python.
-  - Implemented multi-provider LLM fallback routing to eliminate upstream rate limits and ensure service availability.
-  - Architected asynchronous task queues backed by Redis to decouple heavy inference workflows from API response loops.
+- **Software Engineer (AI & Backend) | Independent Projects** *(Jan 2024 – Present)*
+  - Built and deployed RAG pipelines and agent backends using FastAPI and Python.
+  - Added fallback between LLM providers for when one is rate limited or down.
+  - Moved slow model calls to Redis-backed Celery workers.
 
 - **AI Integration Engineer | Springer Capital** *(Remote Contract · May 2025 – Sep 2025)*
   - Developed custom Python automation scripts and LLM endpoints for operational workflow synchronization.
