@@ -15,157 +15,37 @@
 
 ---
 
-### Specialization & Engineering Principles
+### What I do
 
-While frontier Large Language Models are inherently probabilistic, the systems around them should be predictable, observable, and resilient. 
+I build the backend that makes AI features reliable, and I train and evaluate models when a prompt is not enough.
 
-I focus on the backend engineering that makes AI features reliable:
-
-- **Asynchronous API Gateways:** Building non-blocking APIs and full-duplex WebSockets using **Python (AsyncIO)** and **FastAPI**.
-- **Stateful Multi-Agent Workflows:** Developing state machines via **LangGraph**, with tools limited by user role and scoring rubrics for evaluation.
-- **Concurrency & Background Processing:** Moving slow scoring jobs to **Celery workers** backed by **Redis**, with **PostgreSQL** for storage.
-- **Validation & Safety:** Checking API payloads with **Pydantic v2** schemas, regex-compiled prompt injection filters, and multi-provider fallback routing (Groq ➔ Gemini ➔ OpenAI).
-
----
-
-### Technologies & Tooling
+- **Agents:** LangGraph state machines whose tools check identity and permissions in code, not in the prompt.
+- **Backends:** asynchronous FastAPI services, WebSockets, PostgreSQL, and Celery workers for slow jobs.
+- **RAG:** Arabic and English retrieval, with sources and page numbers.
+- **Reliability:** model output checked with Pydantic, fallback between providers, and tests in CI.
 
 <div align="center">
 
 <a href="https://skillicons.dev">
-  <img src="https://skillicons.dev/icons?i=python,fastapi,postgres,redis,docker,kubernetes,git,linux,typescript,nextjs,react,tailwind&theme=dark" alt="Tech Stack Icons" />
+  <img src="https://skillicons.dev/icons?i=python,fastapi,pytorch,postgres,redis,docker,kubernetes,git,linux,typescript,nextjs,react,tailwind&theme=dark" alt="Python, FastAPI, PyTorch, PostgreSQL, Redis, Docker, Kubernetes, Git, Linux, TypeScript, Next.js, React, Tailwind" />
 </a>
 
 </div>
 
-<br/>
-
-| Domain | Core Stack & Frameworks |
-| :--- | :--- |
-| **Backend & Concurrency** | Python (AsyncIO), FastAPI, Full-Duplex WebSockets, Celery, Redis (Pub/Sub & Caching) |
-| **AI & Agentic Systems** | LangGraph, RAG Architecture, Tool-Calling Guardrails, LiteLLM, Whisper, Vision LLMs |
-| **Databases & Integrity** | PostgreSQL, Alembic Migrations, SQLite, Pydantic v2 Strict Validation |
-| **Infrastructure & DevOps** | Docker, Docker Compose, Kubernetes Manifests, GitHub Actions (CI/CD), Linux |
-| **Testing & Quality** | Pytest, Async Fixtures, Mock LLM Test Suites, CI Workflow Automation |
-
 ---
 
-### Patterns I Use
+### Projects
 
-#### 1. Concurrency Decoupling Pattern
-> **Problem:** Running audio processing, LLM evaluation, and scoring inside an open WebSocket connection can block the conversation while the candidate waits.  
-> **Solution:** The WebSocket router handles only streaming communication; answers are scored by a Celery worker over Redis, with an in-process fallback.
-
-#### 2. Tool Boundaries for Agents
-> **Problem:** Autonomous LLM agents are prone to hallucinations, unauthorized operations, and schema drift.  
-> **Solution:** The agent is a LangGraph state machine with a fixed set of tools (`get_shipment_status`, `verify_and_get_shipment`, `cancel_shipment`). Identity checks run in Python inside the tools, not in the prompt.
-
-#### 3. Multi-Provider Fallback Routing
-> **Problem:** Upstream LLM providers encounter rate limits (429), regional outages, or latency spikes during peak load.  
-> **Solution:** Requests go to Groq first and fall back to Google Gemini or OpenAI when a call fails.
-
----
-
-### Projects (Open Source)
-
-<table>
-  <thead>
-    <tr>
-      <th width="24%">System</th>
-      <th width="44%">Architecture & Highlights</th>
-      <th width="18%">Tech Stack</th>
-      <th width="14%">Repository</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <strong>AutoHire</strong><br/>
-        <em>Autonomous Technical Interviewer</em>
-      </td>
-      <td>
-        • Full-duplex WebSocket architecture in FastAPI for bi-directional streaming.<br/>
-        • LangGraph state machine that adapts the questions.<br/>
-        • Answer scoring on a Celery worker, with an in-process fallback.<br/>
-        • Provider fallback (Groq ➔ Gemini).<br/>
-        • Pytest suite covering the WebSocket lifecycle, with mocked models.
-      </td>
-      <td>
-        <code>Python (AsyncIO)</code><br/>
-        <code>FastAPI</code> <code>WebSockets</code><br/>
-        <code>LangGraph</code> <code>Celery</code><br/>
-        <code>Redis</code> <code>Pytest</code>
-      </td>
-      <td>
-        <a href="https://ai-automation-interview.vercel.app/"><strong>Live Demo</strong></a><br/>
-        <a href="https://github.com/ahmedgeeter/ai-interview-automation"><strong>GitHub Repo</strong></a>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>Meridian</strong><br/>
-        <em>Multimodal Document & Vocal Inspector</em>
-      </td>
-      <td>
-        • Audits blueprints and invoices with a Qwen vision model.<br/>
-        • Whisper transcription, with recording that stops on silence.<br/>
-        • Pydantic v2 schemas check the structure of model output.<br/>
-        • Dockerized backend with Pytest tests in CI.
-      </td>
-      <td>
-        <code>Python</code> <code>FastAPI</code><br/>
-        <code>Qwen Vision</code><br/>
-        <code>Whisper</code> <code>Pydantic v2</code><br/>
-        <code>React</code> <code>TypeScript</code>
-      </td>
-      <td>
-        <a href="https://ai-auditor-ocr-voice.vercel.app/"><strong>Live Demo</strong></a><br/>
-        <a href="https://github.com/ahmedgeeter/ai-auditor-ocr-voice"><strong>GitHub Repo</strong></a>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>Shiphny</strong><br/>
-        <em>AI Support Agent (demo company)</em>
-      </td>
-      <td>
-        • LangGraph agent for a fictional shipping company.<br/>
-        • Identity checks in code before customer data is shown.<br/>
-        • Provider fallback across Groq, Gemini and OpenAI.<br/>
-        • CI builds Docker images to GHCR; Helm charts included.
-      </td>
-      <td>
-        <code>FastAPI</code> <code>LangGraph</code><br/>
-        <code>PostgreSQL</code><br/>
-        <code>Docker</code> <code>CI/CD</code><br/>
-        <code>Terraform</code> <code>Helm</code>
-      </td>
-      <td>
-        <a href="https://shiphny-ai-support.vercel.app/"><strong>Live Demo</strong></a><br/>
-        <a href="https://github.com/ahmedgeeter/shiphny-ai-support"><strong>GitHub Repo</strong></a>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>AI Guardrail API</strong><br/>
-        <em>Prompt Safety Middleware</em>
-      </td>
-      <td>
-        • Rules that catch common English injection and jailbreak phrases.<br/>
-        • PII redaction (Emails, Phones, Cards, API Keys).<br/>
-        • Pytest tests covering clean queries, injection attacks, and PII.
-      </td>
-      <td>
-        <code>Python</code> <code>FastAPI</code><br/>
-        <code>Pydantic v2</code> <code>Docker</code><br/>
-        <code>Pytest</code>
-      </td>
-      <td>
-        <a href="https://github.com/ahmedgeeter/LLM-Safety-Guardrail-API"><strong>GitHub Repo</strong></a>
-      </td>
-    </tr>
-  </tbody>
-</table>
+| Project | What it does | Built with | Links |
+| :--- | :--- | :--- | :--- |
+| **AutoHire** | Runs a live technical interview, adapts the questions and scores the answers | FastAPI, WebSockets, LangGraph, Celery, React | [Demo](https://ai-automation-interview.vercel.app/) · [Code](https://github.com/ahmedgeeter/ai-interview-automation) |
+| **Shiphny** | Support agent for a demo shipping company: tracks, books and cancels shipments after checking who is asking | FastAPI, LangGraph, PostgreSQL, Helm | [Demo](https://shiphny-ai-support.vercel.app/) · [Code](https://github.com/ahmedgeeter/shiphny-ai-support) |
+| **Meridian** | Reads invoices, blueprints and voice notes, and returns structured results | FastAPI, Qwen Vision, Whisper, React | [Demo](https://ai-auditor-ocr-voice.vercel.app/) · [Code](https://github.com/ahmedgeeter/ai-auditor-ocr-voice) |
+| **masri-guard** | Detects prompt injection written in Egyptian Arabic, by fine-tuning MARBERTv2 and comparing it with simple baselines | PyTorch, Transformers, scikit-learn | [Code](https://github.com/ahmedgeeter/masri-guard) |
+| **RAG Workspace** | Answers questions about a PDF in Arabic or English, with page citations | FastAPI, LangChain, FAISS, Next.js | [Demo](https://ai-helpdesk-rag.vercel.app/) · [Code](https://github.com/ahmedgeeter/ai-rag-chatbot) |
+| **Fraud API** | Scores card transactions with XGBoost, evaluated on a time-based split | FastAPI, XGBoost, scikit-learn | [Code](https://github.com/ahmedgeeter/credit-card-fraud-api) |
+| **Guardrail API** | Flags prompt injection and masks personal data before a prompt reaches a model | FastAPI, Pydantic, Docker | [Code](https://github.com/ahmedgeeter/LLM-Safety-Guardrail-API) |
+| **Coremont** | Demo gym store with a shopping assistant that answers from the live catalog | Next.js, Prisma, PostgreSQL | [Demo](https://fullstack-gym-rag-chatbot.vercel.app/) · [Code](https://github.com/ahmedgeeter/fullstack-gym-rag-chatbot) |
 
 ---
 
