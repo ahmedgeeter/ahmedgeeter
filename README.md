@@ -1,76 +1,32 @@
-<div align="center">
+# Ahmed Ekramy
 
-# Ahmed Gaiter
+AI engineer from Cairo, Egypt, with a B.Sc. in Computer Science. I build LLM agents and Arabic/English RAG on FastAPI backends, and I train and evaluate models.
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2800&pause=1200&color=6366F1&center=true&vCenter=true&width=750&lines=AI+%26+Backend+Software+Engineer;Asynchronous+Python+(FastAPI+%26+AsyncIO);Stateful+Agentic+Workflows+(LangGraph);Distributed+Task+Queues+(Redis+%26+Celery);RAG+%26+LLM+Provider+Fallback" alt="Typing Banner" />
+[Portfolio](https://www.ahmedgaiter.site/) · [LinkedIn](https://www.linkedin.com/in/ahmed-ai-dev/) · [ahmedekramy303@gmail.com](mailto:ahmedekramy303@gmail.com)
 
-<p align="center">
-  <a href="https://www.ahmedgaiter.site/"><img src="https://img.shields.io/badge/Portfolio-ahmedgaiter.site-0f172a?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/ahmed-ai-dev/"><img src="https://img.shields.io/badge/LinkedIn-ahmed--ai--dev-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://github.com/ahmedgeeter"><img src="https://img.shields.io/badge/GitHub-ahmedgeeter-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="mailto:ahmedekramy303@gmail.com"><img src="https://img.shields.io/badge/Email-ahmedekramy303%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
+## Projects
 
-</div>
+These are independent projects. The demos run on free hosting, so the first request can take up to a minute.
 
----
+- **[masri-guard](https://github.com/ahmedgeeter/masri-guard)**: detects prompt injection written in Egyptian Arabic. It fine-tunes MARBERTv2 and tests it with near-duplicate prompts kept out of the test folds: macro-F1 0.868, against 0.836 for a TF-IDF baseline.
+- **[AutoHire](https://github.com/ahmedgeeter/ai-interview-automation)**: a voice and text technical interviewer in English and Egyptian Arabic that asks, follows up and scores the interview. [Demo](https://ai-automation-interview.vercel.app/)
+- **[Shiphny](https://github.com/ahmedgeeter/shiphny-ai-support)**: Arabic and English customer support for a fictional shipping company. Identity checks run in code, not in the prompt. [Demo](https://shiphny-ai-support.vercel.app/)
+- **[Meridian](https://github.com/ahmedgeeter/ai-auditor-ocr-voice)**: reads invoices, blueprints and voice notes with a vision model and Whisper, and returns validated results. [Demo](https://ai-auditor-ocr-voice.vercel.app/)
 
-### What I do
+Smaller ones: [fraud detection API](https://github.com/ahmedgeeter/credit-card-fraud-api) with a time-based test split, [LLM guardrail API](https://github.com/ahmedgeeter/LLM-Safety-Guardrail-API), [PDF question answering](https://github.com/ahmedgeeter/ai-rag-chatbot) in Arabic and English, and a [demo gym store](https://github.com/ahmedgeeter/fullstack-gym-rag-chatbot) with a shopping assistant.
 
-I build the backend that makes AI features reliable, and I train and evaluate models when a prompt is not enough.
+## Skills
 
-- **Agents:** LangGraph state machines whose tools check identity and permissions in code, not in the prompt.
-- **Backends:** asynchronous FastAPI services, WebSockets, PostgreSQL, and Celery workers for slow jobs.
-- **RAG:** Arabic and English retrieval, with sources and page numbers.
-- **Reliability:** model output checked with Pydantic, fallback between providers, and tests in CI.
+- **AI and ML:** LangGraph, LangChain, RAG, FAISS, PyTorch, Transformers, scikit-learn, LLM evaluation
+- **Backend:** Python, FastAPI, WebSockets, PostgreSQL, Redis, Celery
+- **Tools:** Docker, GitHub Actions, TypeScript, Next.js, React
 
-<div align="center">
+## Experience
 
-<a href="https://skillicons.dev">
-  <img src="https://skillicons.dev/icons?i=python,fastapi,pytorch,postgres,redis,docker,kubernetes,git,linux,typescript,nextjs,react,tailwind&theme=dark" alt="Python, FastAPI, PyTorch, PostgreSQL, Redis, Docker, Kubernetes, Git, Linux, TypeScript, Next.js, React, Tailwind" />
-</a>
+- **AI Engineering Intern**, Springer Capital, remote (May to September 2025)
+- **AI Alignment & Security Engineer**, Atlas Capture, freelance (December 2024 to February 2025)
 
-</div>
+## Education
 
----
-
-### Projects
-
-| Project | What it does | Built with | Links |
-| :--- | :--- | :--- | :--- |
-| **AutoHire** | Runs a live technical interview, adapts the questions and scores the answers | FastAPI, WebSockets, LangGraph, Celery, React | [Demo](https://ai-automation-interview.vercel.app/) · [Code](https://github.com/ahmedgeeter/ai-interview-automation) |
-| **Shiphny** | Support agent for a demo shipping company: tracks, books and cancels shipments after checking who is asking | FastAPI, LangGraph, PostgreSQL, Helm | [Demo](https://shiphny-ai-support.vercel.app/) · [Code](https://github.com/ahmedgeeter/shiphny-ai-support) |
-| **Meridian** | Reads invoices, blueprints and voice notes, and returns structured results | FastAPI, Qwen Vision, Whisper, React | [Demo](https://ai-auditor-ocr-voice.vercel.app/) · [Code](https://github.com/ahmedgeeter/ai-auditor-ocr-voice) |
-| **masri-guard** | Detects prompt injection written in Egyptian Arabic, by fine-tuning MARBERTv2 and comparing it with simple baselines | PyTorch, Transformers, scikit-learn | [Code](https://github.com/ahmedgeeter/masri-guard) |
-| **RAG Workspace** | Answers questions about a PDF in Arabic or English, with page citations | FastAPI, LangChain, FAISS, Next.js | [Demo](https://ai-helpdesk-rag.vercel.app/) · [Code](https://github.com/ahmedgeeter/ai-rag-chatbot) |
-| **Fraud API** | Scores card transactions with XGBoost, evaluated on a time-based split | FastAPI, XGBoost, scikit-learn | [Code](https://github.com/ahmedgeeter/credit-card-fraud-api) |
-| **Guardrail API** | Flags prompt injection and masks personal data before a prompt reaches a model | FastAPI, Pydantic, Docker | [Code](https://github.com/ahmedgeeter/LLM-Safety-Guardrail-API) |
-| **Coremont** | Demo gym store with a shopping assistant that answers from the live catalog | Next.js, Prisma, PostgreSQL | [Demo](https://fullstack-gym-rag-chatbot.vercel.app/) · [Code](https://github.com/ahmedgeeter/fullstack-gym-rag-chatbot) |
-
----
-
-### Experience
-
-- **Software Engineer (AI & Backend) | Independent Projects** *(Jan 2024 – Present)*
-  - Built and deployed RAG pipelines and agent backends using FastAPI and Python.
-  - Added fallback between LLM providers for when one is rate limited or down.
-  - Moved slow model calls to Redis-backed Celery workers.
-
-- **AI Integration Engineer | Springer Capital** *(Remote Contract · May 2025 – Sep 2025)*
-  - Developed custom Python automation scripts and LLM endpoints for operational workflow synchronization.
-  - Standardized data schemas across ingestion pipelines in collaboration with a remote engineering team.
-
-- **AI Alignment & Code Security Specialist | Atlas Capture** *(Remote Contract · Dec 2024 – Feb 2025)*
-  - Audited and debugged complex Python and TypeScript code generated by frontier LLMs for RLHF alignment benchmarks.
-  - Evaluated prompt injection vectors and adversarial attack datasets to reinforce model response reliability.
-
-- **B.Sc. in Computer Science** *(Mansoura University, Egypt · 2019 – 2023)*
-
----
-
-### Contact
-
-- **Portfolio:** [ahmedgaiter.site](https://www.ahmedgaiter.site/)
-- **LinkedIn:** [linkedin.com/in/ahmed-ai-dev](https://www.linkedin.com/in/ahmed-ai-dev/)
-- **Email:** [ahmedekramy303@gmail.com](mailto:ahmedekramy303@gmail.com)
-- **Location:** Cairo, Egypt (Available for Remote worldwide & Relocation)
+- **B.Sc. in Computer Science**, Faculty of Computers and Information Sciences (FCIS), Mansoura University (2019 to 2023)
+- **Backend Development Diploma**, CiCC
